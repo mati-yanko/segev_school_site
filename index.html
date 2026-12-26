@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>איך לא ללכת לבית הספר – שגב ינקו פאר</title>
-<meta name="claude:search" content="Hebrew book product page, in the style of an online bookstore, for a humorous practical guide called איך לא ללכת לבית הספר by שגב ינקו פאר. Shows the cover, format and price picker (digital, audio, print), a cart and gift button, synopsis and book details. Navy and cream palette.">
+<meta name="claude:search" content="Hebrew book product page, in the style of an online bookstore, for a humorous practical guide called איך לא ללכת לבית הספר by שגב ינקו פאר. Shows the cover, a WhatsApp contact button, synopsis and book details. Navy and cream palette.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{--bg:#f6efdc;--surface:#fff;--ink:#16263f;--muted:#5d6b80;--navy:#2b5278;--navy-d:#1b3a5c;--accent:#f2b928;--line:#e3dac3;--red:#d9503f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a2b;--surface:#172740;--ink:#f1ead8;--muted:#a5b2c7;--line:#2a3c58;--navy:#3a6a99}}
@@ -16,10 +17,7 @@ a{color:inherit;text-decoration:none}
 header{background:var(--navy-d);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
 .bar{max-width:1080px;margin:auto;display:flex;align-items:center;gap:20px;padding:12px 20px}
 .logo{font-weight:800;font-size:1.5rem;letter-spacing:-.5px}.logo b{color:var(--accent)}
-.search{flex:1;max-width:420px;background:rgba(255,255,255,.12);border:0;border-radius:99px;padding:8px 16px;color:#fff;font:inherit}
-.search::placeholder{color:#d5deea}
 nav{display:flex;gap:16px;font-size:.92rem;margin-inline-start:auto}
-.cart{background:var(--accent);color:#16263f;border:0;border-radius:99px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer}
 main{max-width:1080px;margin:auto;padding:20px}
 .crumbs{font-size:.85rem;color:var(--muted);margin-bottom:18px}
 .product{display:grid;grid-template-columns:340px 1fr;gap:40px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:32px}
@@ -51,10 +49,11 @@ h2{font-size:1.5rem;margin:0 0 12px;padding-inline-start:12px;border-inline-star
 .chip{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:.9rem}
 footer{margin-top:48px;background:var(--navy-d);color:#cfd9e8;text-align:center;padding:24px 20px;font-size:.85rem}
 @media(max-width:760px){.product{grid-template-columns:1fr;padding:20px}.cover{max-width:260px;margin:auto}h1{font-size:1.9rem}.fmts{grid-template-columns:1fr}nav{display:none}.bar{gap:10px}}
+.btn.wa{display:flex;align-items:center;justify-content:center;gap:10px}
 </style>
 </head>
 <body>
-<header><div class="bar"><a class="logo" href="#top">ספר<b>ים</b></a><input class="search" placeholder="חיפוש ספרים, סופרים…" aria-label="חיפוש"><nav><a href="#top">ספרי נוער</a><a href="#top">הומור</a><a href="#top">מבצעים</a></nav><button class="cart" id="cart">סל (0)</button></div></header>
+<header><div class="bar"><a class="logo" href="#top">הספר <b>של שגב</b></a><nav><a href="#top">ספרי נוער</a><a href="#top">הומור</a><a href="#top">מבצעים</a></nav></div></header>
 <main id="top">
 <div class="crumbs">דף הבית › ספרי נוער והומור › איך לא ללכת לבית הספר</div>
 <div class="product">
@@ -64,29 +63,15 @@ footer{margin-top:48px;background:var(--navy-d);color:#cfd9e8;text-align:center;
 <div class="author">מאת <a href="#top">שגב ינקו פאר</a></div>
 <p class="tag">מדריך מעשי (והומוריסטי) שיטות איך לא לבוא לבית הספר!</p>
 <dl class="meta"><dt>סופר</dt><dd>שגב ינקו פאר</dd><dt>ז’אנר</dt><dd>הומור, ספרי נוער</dd><dt>קהל יעד</dt><dd>נוער ונערים בכל גיל (וגם הורים שרוצים להבין)</dd></dl>
-<div class="fmt-title">איזה פורמט בא לך?</div>
-<div class="fmts" id="fmts">
-<button class="fmt" data-n="דיגיטלי" data-p="27" aria-pressed="true"><span class="n">דיגיטלי</span><span class="p">₪27</span><span class="o">₪44</span></button>
-<button class="fmt" data-n="קולי" data-p="27" aria-pressed="false"><span class="n">קולי</span><span class="p">₪27</span><span class="o">₪44</span></button>
-<button class="fmt" data-n="מודפס" data-p="68.6" aria-pressed="false"><span class="n">מודפס</span><span class="p">₪68.6</span><span class="o">₪98</span></button>
-</div>
-<div class="actions"><button class="btn primary" id="add">הוספה לסל</button><button class="btn ghost" id="gift">שליחה כמתנה</button></div>
-<div class="note" id="note" role="status"></div>
+<div class="actions"><a class="btn primary wa" href="https://wa.me/972515155406" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> דברו איתי</a></div>
 </div>
 </div>
 <section><h2>תקציר</h2><div class="summary">
-<p><b>בית הספר מחכה לך. אבל האם חייבים?</b></p>
-<p>“איך לא ללכת לבית הספר” הוא מדריך מעשי, ממש מעשי, ובעיקר מצחיק, לכל מי שחלם פעם להישאר במיטה בבוקר. בין המסדרונות, הפעמונים והתיקים הכבדים מחכות שיטות, תירוצים ותוכניות מבריקות, וגם כמה הפתעות בדרך.</p>
-<p>ספר לילדים ולנוער, ולכל מי שפעם ניסה למצוא דרך לא לבוא.</p>
+<p>הספר מספר על ילד שלא רצה להיות בבית הספר, ומנסה שיטות לא ללכת לבית הספר.</p>
+<p>שמו הוא אביחי והחבר הכי טוב שלו הוא יוסי יוחננוב והם בכיתה ז׳ ביחד.</p>
+<p>עד שמנהלת בית הספר העבירה את יוסי לבית ספר אחר.</p>
 <div class="chips"><span class="chip">הומור</span><span class="chip">נוער</span><span class="chip">מדריך מעשי</span><span class="chip">בית ספר</span></div>
 </div></section>
 </main>
 <footer>© 2026 ספרים · כל הזכויות שמורות · דף הדגמה לספר “איך לא ללכת לבית הספר”</footer>
-<script>
-var fmt={n:"דיגיטלי",p:27},count=0,note=document.getElementById("note"),cart=document.getElementById("cart");
-document.getElementById("fmts").addEventListener("click",function(e){var b=e.target.closest(".fmt");if(!b)return;
-document.querySelectorAll(".fmt").forEach(function(x){x.setAttribute("aria-pressed",x===b)});fmt={n:b.dataset.n,p:b.dataset.p};note.textContent=""});
-document.getElementById("add").onclick=function(){count++;cart.textContent="סל ("+count+")";note.textContent="נוסף לסל: "+fmt.n+" ב־₪"+fmt.p};
-document.getElementById("gift").onclick=function(){note.textContent="נבחרה שליחה כמתנה בפורמט "+fmt.n};
-</script>
 </body></html>
